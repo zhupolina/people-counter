@@ -100,7 +100,7 @@ def main():
                     "-r", str(ROOT / "requirements.txt")], cwd=ROOT, check=True)
     subprocess.run([str(python), "-B", str(Path(__file__).resolve()), "--model"],
                    cwd=ROOT, check=True)
-    print("Подготовка завершена. Открой «Запустить подсчёт.cmd».", flush=True)
+    print(r"Подготовка завершена. Запуск в PowerShell: .\.venv\Scripts\python.exe app.py", flush=True)
 
 
 if __name__ == "__main__":

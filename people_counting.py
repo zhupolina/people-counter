@@ -313,7 +313,7 @@ def _session_folder(output_dir):
 def _load_model():
     model_file = OPENVINO_MODEL / "det.xml"
     if not model_file.is_file() or not model_file.with_suffix(".bin").is_file():
-        raise FileNotFoundError("Отсутствует модель YOLO11n-Person-Face. Запусти prepare.cmd.")
+        raise FileNotFoundError("Отсутствует модель YOLO11n-Person-Face. Выполни py -3.11 prepare.py.")
     os.environ.setdefault("YOLO_CONFIG_DIR", str(PROJECT / ".yolo"))
     os.environ.setdefault("YOLO_AUTOINSTALL", "false")
     return PersonFaceDetector(model_file), MODEL_DIR

@@ -25,21 +25,24 @@ Windows 11 x64 и Python 3.11 x64 с компонентом Tkinter. Для пе
 ### Установка и первый запуск
 
 1. На странице репозитория нажмите **Code → Download ZIP** и распакуйте архив.
-2. В распакованной папке дважды щёлкните **prepare.cmd**. Скрипт создаст окружение
-   `.venv`, установит библиотеки из `requirements.txt`, скачает веса YOLO11n-Person-Face
-   и подготовит модель для OpenVINO. Дождитесь сообщения «Подготовка завершена».
-3. Дважды щёлкните **Запустить подсчёт.cmd**. Откроется окно приложения.
+   Вместо скачивания ZIP можно клонировать репозиторий командой
+   `git clone https://github.com/zhupolina/people-counter.git`.
+2. Откройте папку с файлом **app.py** в PowerShell. Выполните команду установки.
 
-Те же шаги можно выполнить в PowerShell, если установлен Git.
+   ```powershell
+   py -3.11 prepare.py
+   ```
 
-```powershell
-git clone https://github.com/zhupolina/people-counter.git
-Set-Location -LiteralPath 'people-counter'
-py -3.11 -B prepare.py
-& '.\Запустить подсчёт.cmd'
-```
+   При установке создаётся окружение `.venv`, устанавливаются библиотеки из
+   `requirements.txt` и подготавливается модель YOLO11n-Person-Face для OpenVINO.
+3. После сообщения о завершении установки запустите **app.py**.
 
-Для следующих запусков достаточно открыть **Запустить подсчёт.cmd**.
+   ```powershell
+   .\.venv\Scripts\python.exe app.py
+   ```
+
+   Для следующих запусков используйте эту же команду. В PyCharm или VS Code
+   выберите интерпретатор `.venv/Scripts/python.exe` и запустите **app.py**.
 
 ## Как проверить
 
